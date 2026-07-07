@@ -4,6 +4,7 @@ from pathlib import Path
 
 import flet as ft
 import pystray
+from pystray._base import Icon, Menu, MenuItem
 from PIL import Image
 
 LOGO_PATH = Path(__file__).parent / "logo.ico"
@@ -64,11 +65,11 @@ def hide_to_tray() -> None:
     _refresh_tray_menu()
 
 
-def hide_from_menu(icon: pystray.Icon, _item: pystray.MenuItem) -> None:
+def hide_from_menu(icon, _item: pystray.MenuItem) -> None:
     hide_to_tray()
 
 
-def exit_app(icon: pystray.Icon, _item: pystray.MenuItem) -> None:
+def exit_app(icon, _item: pystray.MenuItem) -> None:
     icon.stop()
     if now_page:
 
@@ -82,7 +83,7 @@ def exit_app(icon: pystray.Icon, _item: pystray.MenuItem) -> None:
         now_page.run_task(quit_app)
 
 
-def show_window(icon: pystray.Icon, _item: pystray.MenuItem) -> None:
+def show_window(icon: Icon, _item: MenuItem) -> None:
     if not _tray_only_mode:
         return
     if now_page:
